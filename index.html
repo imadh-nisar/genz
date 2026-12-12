@@ -9,14 +9,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Cagliostro&family=Cabin:wght@400;500;700&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
 <style>
   :root {
-    --papyrus: #efdca8;
-    --edge: #b78d45;
+    --papyrus: #c9a46e;
+    --papyrus-deep: #b08a52;
+    --edge: #8b6a34;
     --ink: #2b1d0e;
-    --lapis: #1d3a7a;
-    --lapis-dark: #0f2254;
+    --brown: #5a3b22;
+    --brown-dark: #3a2414;
+    --brown-deep: #1e120a;
+    --lapis: #5a3b22;
+    --lapis-dark: #3a2414;
     --gold: #c99a3c;
     --gold-light: #f2cf7a;
-    --turquoise: #2aa79b;
+    --turquoise: #5a3b22;
     --danger: #8b1e1e;
     --stone-dark: #3b2d1c;
     --stone-mid: #6e5a3e;
@@ -43,7 +47,6 @@
     overflow-x: hidden;
   }
 
-  /* ---------- Page backdrop: god pictures, one per step ---------- */
   .backdrop { position: fixed; inset: 0; z-index: 0; background-color: #0a0806; }
   .backdrop img {
     position: absolute; inset: 0;
@@ -62,7 +65,6 @@
     transition: opacity .9s ease;
   }
 
-  /* ---------- Stone bands ---------- */
   .stones { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
   .band {
     position: absolute; left: -30%; width: 160%;
@@ -95,7 +97,6 @@
     padding: clamp(1rem, 4vw, 2rem) clamp(.75rem, 3vw, 1rem) 3rem;
   }
 
-  /* ---------- Logo header ---------- */
   .title { text-align: center; margin-bottom: clamp(1rem, 3vw, 1.5rem); }
   .logo {
     display: block;
@@ -109,7 +110,6 @@
   }
   .title p { margin: .6rem 0 0; color: #f3e3bd; font-size: var(--fs-base); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 
-  /* ---------- Step indicator ---------- */
   .steps {
     display: flex; justify-content: center; gap: clamp(.4rem, 2vw, .8rem);
     margin-bottom: clamp(.8rem, 3vw, 1.2rem); flex-wrap: wrap;
@@ -121,10 +121,9 @@
     border: 2px solid #6b5232; border-radius: var(--r-pill);
     background: rgba(10,8,6,.55);
   }
-  .step-dot.active { color: var(--gold-light); border-color: var(--gold); background: rgba(29,58,122,.6); }
+  .step-dot.active { color: var(--gold-light); border-color: var(--gold); background: rgba(58,36,20,.85); }
   .step-dot.done { color: var(--gold-light); border-color: var(--turquoise); }
 
-  /* ---------- Form card ---------- */
   .panel {
     position: relative;
     background-color: var(--papyrus);
@@ -134,7 +133,7 @@
     box-shadow:
       inset 0 0 0 4px var(--edge),
       inset 0 0 0 8px var(--papyrus),
-      inset 0 0 0 10px var(--lapis),
+      inset 0 0 0 10px var(--brown),
       0 12px 30px rgba(0,0,0,.6);
     overflow: hidden;
   }
@@ -148,11 +147,11 @@
   .panel-bg img.on { opacity: 1; }
   .panel-bg::after {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(239,220,168,.82), rgba(239,220,168,.9));
+    background: linear-gradient(180deg, rgba(176,138,82,.9), rgba(139,106,52,.94));
   }
   .panel-fallback {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: clamp(4rem, 14vw, 6rem); color: var(--lapis); opacity: .12;
+    font-size: clamp(4rem, 14vw, 6rem); color: var(--brown-dark); opacity: .12;
   }
   .panel > *:not(.panel-bg) { position: relative; z-index: 1; }
 
@@ -170,33 +169,33 @@
   .step.active { display: block; }
   .step-title {
     margin: 0 0 .4rem; font-family: var(--font-display); font-weight: 400;
-    font-size: clamp(1.1rem, 3.6vw, 1.35rem); color: var(--lapis-dark); letter-spacing: .02em;
+    font-size: clamp(1.1rem, 3.6vw, 1.35rem); color: var(--brown-dark); letter-spacing: .02em;
   }
-  .step-sub { margin: 0 0 .8rem; font-size: var(--fs-base); color: #6b4f23; font-weight: 500; }
+  .step-sub { margin: 0 0 .8rem; font-size: var(--fs-base); color: #2b1a0c; font-weight: 500; }
 
   .cartouche {
     position: relative;
-    border: 3px solid var(--lapis); outline: 2px solid var(--gold); outline-offset: 3px;
+    border: 3px solid var(--brown); outline: 2px solid var(--gold); outline-offset: 3px;
     border-radius: var(--r-pill);
     padding: clamp(1.1rem, 4vw, 1.4rem) clamp(1rem, 4vw, 1.6rem) .6rem;
     margin: 1rem 3px 1.2rem;
-    background: rgba(255,250,235,.7);
+    background: rgba(255,250,235,.45);
   }
   .cartouche-tag {
     position: absolute; top: -.7rem; left: 50%; transform: translateX(-50%);
     background: var(--papyrus); padding: 0 .6rem;
-    font-family: var(--font-display); color: var(--lapis);
+    font-family: var(--font-display); color: var(--brown-dark);
     letter-spacing: .06em; font-size: clamp(.8rem, 2.4vw, .9rem); white-space: nowrap;
   }
 
   fieldset {
-    border: 2px solid var(--lapis); outline: 2px solid var(--gold); outline-offset: 3px;
+    border: 2px solid var(--brown); outline: 2px solid var(--gold); outline-offset: 3px;
     border-radius: var(--r-small);
     padding: 1rem clamp(.75rem, 3vw, 1rem) .5rem;
-    margin: 1.4rem 3px; background: rgba(255,250,235,.8);
+    margin: 1.4rem 3px; background: rgba(255,250,235,.45);
   }
   legend {
-    font-family: var(--font-display); color: var(--lapis);
+    font-family: var(--font-display); color: var(--brown-dark);
     padding: 0 .6rem; letter-spacing: .03em;
     font-size: clamp(.95rem, 2.8vw, 1.05rem);
   }
@@ -206,15 +205,20 @@
     width: 100%; min-width: 0; max-width: 100%;
     padding: clamp(.5rem, 1.6vw, .65rem) clamp(.5rem, 1.8vw, .7rem);
     margin-top: .3rem;
-    border: 2px solid #8b6a34; border-radius: var(--r-small);
+    border: 2px solid var(--brown); border-radius: var(--r-small);
     font-size: clamp(.95rem, 2.6vw, 1rem);
     font-family: var(--font-body);
     background: #fffaee; color: var(--ink);
     -webkit-appearance: none; appearance: none;
   }
+  input[type="file"] {
+    padding: .45rem; font-size: var(--fs-base); background: #fffaee;
+    -webkit-appearance: auto; appearance: auto;
+  }
+  .cv-file-name { display: block; font-size: .85rem; color: #2b1a0c; margin-top: .25rem; word-break: break-all; }
   select {
-    background-image: linear-gradient(45deg, transparent 50%, #6b4f23 50%),
-                      linear-gradient(135deg, #6b4f23 50%, transparent 50%);
+    background-image: linear-gradient(45deg, transparent 50%, var(--brown) 50%),
+                      linear-gradient(135deg, var(--brown) 50%, transparent 50%);
     background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
     background-size: 5px 5px, 5px 5px;
     background-repeat: no-repeat;
@@ -223,12 +227,11 @@
   }
   select option { white-space: normal; }
   input:focus, select:focus {
-    outline: 3px solid var(--turquoise); outline-offset: 1px; border-color: var(--lapis);
+    outline: 3px solid var(--turquoise); outline-offset: 1px; border-color: var(--brown-dark);
   }
 
   .nav { display: flex; gap: clamp(.5rem, 2vw, .8rem); margin-top: 1.4rem; }
   .nav button { margin-top: 0; flex: 1; }
-  .btn-back { background: linear-gradient(180deg, #6b5232, #4a3a26) !important; }
   button {
     width: 100%; margin-top: 1.4rem;
     padding: clamp(.75rem, 2.5vw, .9rem) clamp(1rem, 4vw, 1.5rem);
@@ -236,24 +239,36 @@
     font-size: clamp(1rem, 3.2vw, 1.1rem);
     letter-spacing: .06em;
     color: var(--gold-light);
-    background: linear-gradient(180deg, #2a4f9e, var(--lapis-dark));
+    background: linear-gradient(180deg, var(--brown), var(--brown-dark));
     border: 3px solid var(--gold); outline: 2px solid #2a1f14; outline-offset: 2px;
     border-radius: var(--r-pill);
-    cursor: pointer; box-shadow: 0 4px 0 #0a1738;
+    cursor: pointer; box-shadow: 0 4px 0 var(--brown-deep);
   }
-  button:hover:not(:disabled) { filter: brightness(1.12); }
-  button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #0a1738; }
+  button:hover:not(:disabled) { filter: brightness(1.15); }
+  button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--brown-deep); }
   button:disabled {
     background: #7d7566; border-color: #5a5346; color: #e6dccb;
     cursor: not-allowed; box-shadow: none;
   }
+  .btn-back {
+    background: linear-gradient(180deg, #7a5a3a, #4f3520) !important;
+    box-shadow: 0 4px 0 var(--brown-deep) !important;
+  }
+
+  .code-box {
+    margin-top: 1rem; padding: 1rem;
+    border: 2px solid var(--brown); border-radius: var(--r-small);
+    background: rgba(255,250,235,.55);
+  }
+  .code-box p { margin: 0 0 .6rem; font-size: var(--fs-base); color: var(--ink); }
+  .code-box input { text-align: center; letter-spacing: .4em; font-size: 1.2rem; }
 
   .error {
     background: #f8dcd0; color: var(--danger); border: 2px solid var(--danger);
     border-radius: var(--r-small);
     padding: .75rem 1rem; margin-top: 1rem; display: none; font-size: var(--fs-base);
   }
-  .hint { color: #5a4420; font-size: var(--fs-base); margin: .2rem 0 .6rem; }
+  .hint { color: #2b1a0c; font-size: var(--fs-base); margin: .2rem 0 .6rem; }
   .hint.privacy { font-size: clamp(.72rem, 2vw, .8rem); text-align: center; margin-top: .9rem; }
   .hidden { display: none !important; }
 
@@ -266,11 +281,11 @@
     box-shadow:
       inset 0 0 0 4px var(--gold),
       inset 0 0 0 8px var(--papyrus),
-      inset 0 0 0 10px var(--lapis),
+      inset 0 0 0 10px var(--brown),
       0 12px 30px rgba(0,0,0,.6);
   }
-  .success h2 { font-family: var(--font-display); color: var(--lapis-dark); font-size: clamp(1.2rem, 4.5vw, 1.4rem); }
-  .success .blessing { font-family: var(--font-display); color: var(--lapis); font-style: italic; margin-top: 1rem; }
+  .success h2 { font-family: var(--font-display); color: var(--brown-dark); font-size: clamp(1.2rem, 4.5vw, 1.4rem); }
+  .success .blessing { font-family: var(--font-display); color: var(--brown); font-style: italic; margin-top: 1rem; }
 
   footer {
     text-align: center; color: #e9d7a8; opacity: .8; font-size: clamp(.8rem, 2.2vw, .88rem);
@@ -285,7 +300,6 @@
 </head>
 <body>
 
-<!-- Page background: god pictures, one per step -->
 <div class="backdrop" id="backdrop" aria-hidden="true">
   <img src="images/Horus.jpg" alt="" data-step="0" onerror="this.style.display='none'">
   <img src="images/ra.jpg" alt="" data-step="1" onerror="this.style.display='none'">
@@ -308,7 +322,6 @@
   </div>
 
   <div class="panel" id="formPanel">
-    <!-- Form card background: letter images, one per step -->
     <div class="panel-bg" id="panelBg" aria-hidden="true">
       <img src="images/letter1.jpg" alt="" data-step="0" onerror="this.style.display='none'">
       <img src="images/letter2.jpg" alt="" data-step="1" onerror="this.style.display='none'">
@@ -353,15 +366,19 @@
         <p id="membersHint" class="hint">Choose a team size on step I to summon the remaining scribes.</p>
         <div id="membersBlock"></div>
 
-        <!-- Honeypot: hidden from people, bots tend to fill it -->
         <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+        <div class="code-box hidden" id="codeBox">
+          <p>We sent a 6-digit code to the Pharaoh's Gmail. Enter it below to confirm the registration.</p>
+          <input type="text" id="confirmCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+        </div>
 
         <div class="error" id="errorBox"></div>
         <div class="nav">
           <button type="button" class="btn-back" data-back="1">Back</button>
           <button type="submit" id="submitBtn" disabled>Offer Your Names to Ra</button>
         </div>
-        <p class="hint privacy">We collect names, emails, phone numbers, institutions, student IDs and year of study only to run GenZipher 2.0 and contact your team. Only the organisers can see them.</p>
+        <p class="hint privacy">We collect names, emails, phone numbers, institutions, student IDs, year of study and CVs only to run GenZipher 2.0 and contact your team. Only the organisers can see them.</p>
       </section>
 
     </form>
@@ -377,7 +394,6 @@
 </div>
 
 <script>
-// ====== STONE INSCRIPTION BANDS ======
 (function () {
   const GLYPHS = [
     '𓀀','𓀁','𓀂','𓁟','𓂀','𓂋','𓃭','𓄿','𓅃','𓅓','𓆣','𓇳','𓈖','𓉔','𓊖','𓊪',
@@ -386,29 +402,23 @@
   ];
   const container = document.getElementById('stones');
   const BANDS = 9;
-
   for (let i = 0; i < BANDS; i++) {
     const dir = i % 2 === 0 ? 'ltr' : 'rtl';
     const band = document.createElement('div');
     band.className = `band ${dir}`;
     band.style.top = `${(i / BANDS) * 100 + 2}%`;
-
     let run = '';
-    for (let k = 0; k < 24; k++) {
-      run += `<span>${GLYPHS[(i * 5 + k * 3) % GLYPHS.length]}</span>`;
-    }
+    for (let k = 0; k < 24; k++) run += `<span>${GLYPHS[(i * 5 + k * 3) % GLYPHS.length]}</span>`;
     const row = document.createElement('div');
     row.className = 'band-row';
     row.innerHTML = run + run;
     row.style.animationDuration = `${28 + (i % 4) * 6}s`;
     row.style.animationDelay = `${-(i * 4)}s`;
-
     band.appendChild(row);
     container.appendChild(band);
   }
 })();
 
-// ====== STEP NAVIGATION: page backdrop + form card background ======
 const backdropImgs = [...document.querySelectorAll('#backdrop img')];
 const backdropFallback = document.getElementById('backdropFallback');
 const panelImgs = [...document.querySelectorAll('#panelBg img')];
@@ -430,17 +440,15 @@ function showStep(n) {
   panelFallback.style.opacity = panelImgs[n].naturalWidth ? 0 : .12;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
 document.querySelectorAll('[data-next]').forEach(b =>
   b.addEventListener('click', () => showStep(parseInt(b.dataset.next, 10))));
 document.querySelectorAll('[data-back]').forEach(b =>
   b.addEventListener('click', () => showStep(parseInt(b.dataset.back, 10))));
-
 showStep(0);
 
-// ====== CONFIG ======
 const LOADED_AT = Date.now();
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwhpx5TjIOgU8PTCvbHf9czRvlGkZrSb_ewgLu4JJZI8j_kvuvrn8LMcSDzeoDLvIKZ/exec';
+const MAX_CV_MB = 5;
 
 const UNIVERSITIES = [
   "University of Colombo School of Computing (UCSC)",
@@ -484,7 +492,16 @@ const submitBtn = document.getElementById('submitBtn');
 const errorBox = document.getElementById('errorBox');
 const formPanel = document.getElementById('formPanel');
 const successBox = document.getElementById('successBox');
+const codeBox = document.getElementById('codeBox');
+const confirmCode = document.getElementById('confirmCode');
 const BUTTON_LABEL = 'Offer Your Names to Ra';
+const CONFIRM_LABEL = 'Confirm with the code';
+
+document.addEventListener('input', e => {
+  if (e.target.name === 'phone') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+  if (e.target === confirmCode) e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+  if (e.target.name === 'full_name') e.target.value = e.target.value.replace(/[^A-Za-z .]/g, '');
+});
 
 function personFieldset(id, title) {
   const uniOptions = UNIVERSITIES.map(u => `<option value="${u}">${u}</option>`).join('');
@@ -493,13 +510,13 @@ function personFieldset(id, title) {
   <fieldset data-person="${id}">
     <legend>${title}</legend>
     <label>Full name
-      <input type="text" name="full_name" maxlength="100" required>
+      <input type="text" name="full_name" pattern="[A-Za-z .]+" title="Letters, spaces and dots only" maxlength="100" required>
     </label>
     <label>Email address
-      <input type="email" name="email" maxlength="150" required>
+      <input type="email" name="email" placeholder="name@gmail.com" maxlength="150" required>
     </label>
     <label>Phone number
-      <input type="tel" name="phone" placeholder="+94 77 123 4567" required>
+      <input type="tel" name="phone" placeholder="0771234567" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
     </label>
     <label>University / institution
       <select name="university" required>
@@ -519,10 +536,63 @@ function personFieldset(id, title) {
         ${yearOptions}
       </select>
     </label>
+    <label>CV (PDF only, max ${MAX_CV_MB} MB)
+      <input type="file" name="cv" accept="application/pdf,.pdf" required>
+      <span class="cv-file-name">No file chosen</span>
+    </label>
   </fieldset>`;
 }
 
 document.getElementById('leaderBlock').innerHTML = personFieldset('leader', 'Pharaoh');
+
+const GMAIL_OK = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
+const NAME_OK = /^[A-Za-z .]+$/;
+
+function emailHint(input) {
+  let hint = input.parentElement.querySelector('.email-hint');
+  if (!hint) {
+    hint = document.createElement('small');
+    hint.className = 'email-hint';
+    hint.style.cssText = 'display:none;color:#8b1e1e;font-weight:700;margin-top:.3rem;';
+    hint.textContent = 'Please enter an email in this form: something@gmail.com';
+    input.parentElement.appendChild(hint);
+  }
+  const value = input.value.trim();
+  const bad = value !== '' && !GMAIL_OK.test(value);
+  hint.style.display = bad ? 'block' : 'none';
+  input.setCustomValidity(bad ? 'Use an address ending in @gmail.com' : '');
+  input.style.borderColor = bad ? '#8b1e1e' : '';
+}
+
+document.addEventListener('input', e => {
+  if (e.target.name === 'email') emailHint(e.target);
+}, true);
+document.addEventListener('focusout', e => {
+  if (e.target.name === 'email') emailHint(e.target);
+}, true);
+
+document.addEventListener('change', e => {
+  if (e.target.name !== 'cv') return;
+  const file = e.target.files[0];
+  const label = e.target.parentElement.querySelector('.cv-file-name');
+  if (!file) { label.textContent = 'No file chosen'; return; }
+  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+  const tooBig = file.size > MAX_CV_MB * 1024 * 1024;
+  if (!isPdf) {
+    e.target.value = '';
+    label.textContent = 'Only PDF files are allowed.';
+    label.style.color = '#8b1e1e';
+    return;
+  }
+  if (tooBig) {
+    e.target.value = '';
+    label.textContent = `This file is larger than ${MAX_CV_MB} MB.`;
+    label.style.color = '#8b1e1e';
+    return;
+  }
+  label.textContent = file.name;
+  label.style.color = '#2b1a0c';
+});
 
 function refreshStepOne() {
   document.querySelector('[data-next="1"]').disabled = !(teamName.value.trim() && teamSize.value);
@@ -532,7 +602,7 @@ teamSize.addEventListener('change', refreshStepOne);
 
 function allFilled(container) {
   return [...container.querySelectorAll('input[required], select[required]')]
-    .every(el => el.offsetParent === null || el.value.trim() !== '');
+    .every(el => el.offsetParent === null || (el.type === 'file' ? el.files.length > 0 : el.value.trim() !== ''));
 }
 function refreshStepTwo() {
   const leader = document.querySelector('[data-person="leader"]');
@@ -570,16 +640,42 @@ form.addEventListener('change', e => {
   if (!show) otherInput.value = '';
 });
 
-function readPerson(fieldset) {
+function readFileBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+    reader.onerror = () => reject(new Error('Could not read the file.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function readPerson(fieldset) {
   const get = name => fieldset.querySelector(`[name="${name}"]`).value.trim();
   const uni = get('university');
+  const file = fieldset.querySelector('[name="cv"]').files[0];
   return {
     full_name: get('full_name'),
     email: get('email'),
     phone: get('phone'),
     university: uni === 'Other' ? get('university_other') : uni,
     student_id: get('student_id'),
-    year: get('year')
+    year: get('year'),
+    cv: file ? { name: file.name, type: file.type, data: await readFileBase64(file) } : null
+  };
+}
+
+function quickPerson(fieldset) {
+  const get = name => fieldset.querySelector(`[name="${name}"]`).value.trim();
+  const uni = get('university');
+  const file = fieldset.querySelector('[name="cv"]').files[0];
+  return {
+    full_name: get('full_name'),
+    email: get('email'),
+    phone: get('phone'),
+    university: uni === 'Other' ? get('university_other') : uni,
+    student_id: get('student_id'),
+    year: get('year'),
+    cv: file ? { present: true } : null
   };
 }
 
@@ -590,39 +686,80 @@ function validate(payload) {
   const people = [['Pharaoh', payload.leader], ...payload.members.map((m, i) => [`Scribe ${i + 1}`, m])];
   for (const [label, p] of people) {
     if (!p.full_name) errors.push(`${label}: full name is required.`);
-    if (!/^\S+@\S+\.\S+$/.test(p.email)) errors.push(`${label}: enter a valid email.`);
-    if (!/^\+?[0-9 ]{9,15}$/.test(p.phone)) errors.push(`${label}: enter a valid phone number.`);
+    else if (!NAME_OK.test(p.full_name)) errors.push(`${label}: name can only contain letters, spaces and dots.`);
+    if (!GMAIL_OK.test(p.email)) errors.push(`${label}: email must end with @gmail.com.`);
+    if (!/^[0-9]{10}$/.test(p.phone)) errors.push(`${label}: phone number must be exactly 10 digits.`);
     if (!p.university) errors.push(`${label}: select a university.`);
     if (!p.student_id) errors.push(`${label}: student ID is required.`);
     if (!p.year) errors.push(`${label}: select a year of study.`);
+    if (!p.cv) errors.push(`${label}: upload a PDF CV.`);
   }
   return errors;
+}
+
+function showStepIfExists(n) {
+  const stepEl = document.querySelector(`.step[data-step="${n}"]`);
+  if (stepEl) {
+    stepSections.forEach(s => s.classList.toggle('active', s === stepEl));
+    stepDots.forEach((d, i) => {
+      d.classList.toggle('active', i === n);
+      d.classList.toggle('done', i < n);
+    });
+  }
+}
+
+function showError(msg) {
+  errorBox.innerHTML = msg;
+  errorBox.style.display = 'block';
+  errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+let awaitingCode = false;
+
+async function buildPayload(withCode) {
+  const payload = {
+    website: document.getElementById('website').value,
+    elapsed_ms: Date.now() - LOADED_AT,
+    team_name: teamName.value.trim(),
+    team_size: parseInt(teamSize.value, 10),
+    leader: await readPerson(document.querySelector('[data-person="leader"]')),
+    members: []
+  };
+  for (const fs of membersBlock.querySelectorAll('fieldset')) {
+    payload.members.push(await readPerson(fs));
+  }
+  if (withCode) payload.code = confirmCode.value.trim();
+  return payload;
 }
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
   errorBox.style.display = 'none';
 
-  const payload = {
-    website: document.getElementById('website').value,
-    elapsed_ms: Date.now() - LOADED_AT,
-    team_name: teamName.value.trim(),
-    team_size: parseInt(teamSize.value, 10),
-    leader: readPerson(document.querySelector('[data-person="leader"]')),
-    members: [...membersBlock.querySelectorAll('fieldset')].map(readPerson)
-  };
-
-  const errors = validate(payload);
-  if (errors.length) {
-    errorBox.innerHTML = errors.join('<br>');
-    errorBox.style.display = 'block';
-    return;
+  if (awaitingCode) {
+    if (confirmCode.value.length !== 6) return showError('Please enter the 6-digit code.');
+    return send(true);
   }
 
+  const quick = {
+    team_name: teamName.value.trim(),
+    team_size: parseInt(teamSize.value, 10),
+    leader: quickPerson(document.querySelector('[data-person="leader"]')),
+    members: [...membersBlock.querySelectorAll('fieldset')].map(quickPerson)
+  };
+  const errors = validate(quick);
+  if (errors.length) {
+    if (errors.some(m => m.startsWith('Scribe'))) showStepIfExists(2);
+    return showError(errors.join('<br>'));
+  }
+  send(false);
+});
+
+async function send(withCode) {
   submitBtn.disabled = true;
   submitBtn.textContent = 'The gods are reviewing...';
-
   try {
+    const payload = await buildPayload(withCode);
     const res = await fetch(SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -630,23 +767,30 @@ form.addEventListener('submit', async e => {
     });
     const result = await res.json();
 
+    if (result.ok && result.needsCode) {
+      awaitingCode = true;
+      codeBox.classList.remove('hidden');
+      confirmCode.focus();
+      submitBtn.disabled = false;
+      submitBtn.textContent = CONFIRM_LABEL;
+      errorBox.style.display = 'none';
+      return;
+    }
     if (result.ok) {
       formPanel.classList.add('hidden');
       document.getElementById('stepDots').classList.add('hidden');
       successBox.classList.remove('hidden');
-    } else {
-      errorBox.textContent = result.error;
-      errorBox.style.display = 'block';
-      submitBtn.disabled = false;
-      submitBtn.textContent = BUTTON_LABEL;
+      return;
     }
-  } catch (err) {
-    errorBox.textContent = 'A storm blocked the message. Please try again.';
-    errorBox.style.display = 'block';
+    showError(result.error);
     submitBtn.disabled = false;
-    submitBtn.textContent = BUTTON_LABEL;
+    submitBtn.textContent = awaitingCode ? CONFIRM_LABEL : BUTTON_LABEL;
+  } catch (err) {
+    showError('A storm blocked the message. Please try again.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = awaitingCode ? CONFIRM_LABEL : BUTTON_LABEL;
   }
-});
+}
 </script>
 </body>
 </html>
