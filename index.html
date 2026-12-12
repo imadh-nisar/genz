@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Trial of the Gods · Registration</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cagliostro&family=Cabin:wght@400;500;700&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
 <style>
   :root {
     --papyrus: #efdca8;
-    --papyrus-light: #f8eecf;
     --edge: #b78d45;
     --ink: #2b1d0e;
     --lapis: #1d3a7a;
@@ -20,15 +21,24 @@
     --stone-dark: #3b2d1c;
     --stone-mid: #6e5a3e;
     --stone-light: #9c8560;
+
+    --font-display: 'Cagliostro', Georgia, serif;
+    --font-body: 'Cabin', system-ui, sans-serif;
+    --font-glyph: 'Noto Sans Egyptian Hieroglyphs', 'Segoe UI Symbol', serif;
+
+    --r-pill: clamp(14px, 6vw, 50px);
+    --r-card: clamp(6px, 1.6vw, 16px);
+    --r-small: clamp(2px, .5vw, 6px);
+    --fs-base: clamp(.92rem, 2.4vw, 1rem);
   }
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
-    font-family: 'Lato', system-ui, sans-serif;
+    font-family: var(--font-body);
     color: var(--ink);
     min-height: 100vh;
-    padding: 2rem 1rem 3rem;
+    padding: clamp(1rem, 4vw, 2rem) clamp(.75rem, 3vw, 1rem) 3rem;
     position: relative;
     overflow-x: hidden;
     background:
@@ -38,18 +48,12 @@
   }
 
   /* ---------- Carved stone inscription bands ---------- */
-  .stones {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-  }
+  .stones { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .band {
     position: absolute;
     left: -30%;
     width: 160%;
-    height: 78px;
+    height: clamp(56px, 9vw, 78px);
     display: flex;
     align-items: center;
     background:
@@ -65,8 +69,8 @@
     display: flex;
     gap: 2.2rem;
     white-space: nowrap;
-    font-family: 'Noto Sans Egyptian Hieroglyphs', 'Segoe UI Symbol', serif;
-    font-size: 2.4rem;
+    font-family: var(--font-glyph);
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
     color: #1a130a;
     text-shadow: 0 1px 0 rgba(255,235,190,.35), 0 -1px 0 rgba(0,0,0,.6);
     padding-left: 1rem;
@@ -74,26 +78,23 @@
   }
   .band.ltr .band-row { animation: move-ltr linear infinite; }
   .band.rtl .band-row { animation: move-rtl linear infinite; }
-  @keyframes move-ltr {
-    from { transform: translateX(-50%); }
-    to   { transform: translateX(0); }
-  }
-  @keyframes move-rtl {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
+  @keyframes move-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @keyframes move-rtl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   .wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
 
   /* ---------- Title ---------- */
-  .title { text-align: center; color: var(--gold-light); margin-bottom: 1.5rem; }
-  .title .eye { width: 64px; height: 64px; display: block; margin: 0 auto .3rem; }
+  .title { text-align: center; color: var(--gold-light); margin-bottom: clamp(1rem, 3vw, 1.5rem); }
+  .title .eye { width: clamp(48px, 10vw, 64px); height: clamp(48px, 10vw, 64px); display: block; margin: 0 auto .3rem; }
   .title h1 {
-    font-family: 'Cinzel Decorative', 'Cinzel', serif;
-    font-size: 2rem; margin: .2rem 0; letter-spacing: .04em;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.7rem, 6vw, 2.3rem);
+    margin: .2rem 0;
+    letter-spacing: .03em;
     text-shadow: 0 2px 0 #2a1a0a, 0 0 12px rgba(242,207,122,.35);
   }
-  .title p { margin: .3rem 0 0; color: #f3e3bd; }
+  .title p { margin: .3rem 0 0; color: #f3e3bd; font-size: var(--fs-base); }
 
   /* ---------- Main panel ---------- */
   .panel {
@@ -102,8 +103,9 @@
     background-image:
       radial-gradient(circle at 15% 10%, rgba(255,255,255,.35), transparent 40%),
       radial-gradient(circle at 85% 90%, rgba(160,110,50,.2), transparent 45%);
-    padding: 2.2rem 1.6rem 1.6rem;
+    padding: clamp(1.6rem, 5vw, 2.2rem) clamp(1rem, 4vw, 1.6rem) clamp(1.1rem, 3.5vw, 1.6rem);
     border: 4px solid #2a1f14;
+    border-radius: var(--r-card);
     box-shadow:
       inset 0 0 0 4px var(--edge),
       inset 0 0 0 8px var(--papyrus),
@@ -120,10 +122,13 @@
   .panel::before { top: 14px; }
   .panel::after  { bottom: 14px; }
 
-  .section { display: flex; align-items: center; gap: .9rem; margin: 1.8rem 0 .8rem; }
+  .section { display: flex; align-items: center; gap: clamp(.5rem, 2vw, .9rem); margin: clamp(1.2rem, 4vw, 1.8rem) 0 .8rem; }
   .section:first-child { margin-top: 0; }
   .medallion {
-    flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%;
+    flex: 0 0 clamp(48px, 12vw, 64px);
+    width: clamp(48px, 12vw, 64px);
+    height: clamp(48px, 12vw, 64px);
+    border-radius: 50%;
     border: 3px solid var(--gold); outline: 2px solid #2a1f14; outline-offset: 2px;
     background: radial-gradient(circle, #f8e2a0, var(--gold));
     overflow: hidden; display: flex; align-items: center; justify-content: center;
@@ -131,48 +136,85 @@
   }
   .medallion img { width: 100%; height: 100%; object-fit: cover; }
   .section h2 {
-    margin: 0; font-family: 'Cinzel Decorative', 'Cinzel', serif;
-    font-size: 1.1rem; color: var(--lapis-dark); letter-spacing: .03em;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1rem, 3.4vw, 1.2rem);
+    color: var(--lapis-dark);
+    letter-spacing: .02em;
   }
-  .section small { display: block; font-weight: 700; color: #6b4f23; font-size: .85rem; }
+  .section small { display: block; font-weight: 500; color: #6b4f23; font-size: clamp(.8rem, 2.2vw, .88rem); }
 
+  /* ---------- Cartouche ---------- */
   .cartouche {
     position: relative;
     border: 3px solid var(--lapis); outline: 2px solid var(--gold); outline-offset: 3px;
-    border-radius: 999px; padding: 1.4rem 1.6rem .6rem; margin: 1rem 3px 1.2rem;
+    border-radius: var(--r-pill);
+    padding: clamp(1.1rem, 4vw, 1.4rem) clamp(1rem, 4vw, 1.6rem) .6rem;
+    margin: 1rem 3px 1.2rem;
     background: rgba(255,250,235,.6);
   }
   .cartouche-tag {
     position: absolute; top: -.7rem; left: 50%; transform: translateX(-50%);
     background: var(--papyrus); padding: 0 .6rem;
-    font-family: 'Cinzel', serif; font-weight: 700; color: var(--lapis);
-    letter-spacing: .08em; font-size: .85rem;
+    font-family: var(--font-display); color: var(--lapis);
+    letter-spacing: .06em; font-size: clamp(.8rem, 2.4vw, .9rem); white-space: nowrap;
   }
 
   fieldset {
     border: 2px solid var(--lapis); outline: 2px solid var(--gold); outline-offset: 3px;
-    padding: 1rem 1rem .5rem; margin: 1.4rem 3px; background: rgba(255,250,235,.7);
+    border-radius: var(--r-small);
+    padding: 1rem clamp(.75rem, 3vw, 1rem) .5rem;
+    margin: 1.4rem 3px; background: rgba(255,250,235,.7);
   }
   legend {
-    font-family: 'Cinzel', serif; font-weight: 700; color: var(--lapis);
-    padding: 0 .6rem; letter-spacing: .05em;
+    font-family: var(--font-display);
+    color: var(--lapis);
+    padding: 0 .6rem; letter-spacing: .03em;
+    font-size: clamp(.95rem, 2.8vw, 1.05rem);
   }
-  label { display: block; margin: .6rem 0; font-size: .92rem; font-weight: 700; }
+  label { display: block; margin: .6rem 0; font-size: var(--fs-base); font-weight: 500; }
+
   input, select {
-    width: 100%; padding: .55rem .65rem; margin-top: .3rem;
-    border: 2px solid #8b6a34; border-radius: 2px; font-size: 1rem;
-    font-family: inherit; background: #fffaee; color: var(--ink);
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: clamp(.5rem, 1.6vw, .65rem) clamp(.5rem, 1.8vw, .7rem);
+    margin-top: .3rem;
+    border: 2px solid #8b6a34;
+    border-radius: var(--r-small);
+    font-size: clamp(.95rem, 2.6vw, 1rem);
+    font-family: var(--font-body);
+    background: #fffaee;
+    color: var(--ink);
+    -webkit-appearance: none;
+    appearance: none;
   }
+  /* Custom arrow so selects look the same on every phone and browser */
+  select {
+    background-image: linear-gradient(45deg, transparent 50%, #6b4f23 50%),
+                      linear-gradient(135deg, #6b4f23 50%, transparent 50%);
+    background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2.2rem;
+    text-overflow: ellipsis;
+  }
+  select option { white-space: normal; }
   input:focus, select:focus {
     outline: 3px solid var(--turquoise); outline-offset: 1px; border-color: var(--lapis);
   }
 
   button {
-    width: 100%; margin-top: 1.8rem; padding: .9rem 1.5rem;
-    font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .1em;
+    width: 100%; margin-top: 1.8rem;
+    padding: clamp(.75rem, 2.5vw, .9rem) clamp(1rem, 4vw, 1.5rem);
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 3.2vw, 1.1rem);
+    letter-spacing: .06em;
     color: var(--gold-light);
     background: linear-gradient(180deg, #2a4f9e, var(--lapis-dark));
     border: 3px solid var(--gold); outline: 2px solid #2a1f14; outline-offset: 2px;
+    border-radius: var(--r-pill);
     cursor: pointer; box-shadow: 0 4px 0 #0a1738;
   }
   button:hover:not(:disabled) { filter: brightness(1.12); }
@@ -184,28 +226,32 @@
 
   .error {
     background: #f8dcd0; color: var(--danger); border: 2px solid var(--danger);
-    padding: .75rem 1rem; margin-top: 1rem; display: none; font-size: .95rem;
+    border-radius: var(--r-small);
+    padding: .75rem 1rem; margin-top: 1rem; display: none; font-size: var(--fs-base);
   }
-  .hint { color: #5a4420; font-size: .9rem; margin: .2rem 0 .6rem; }
-  .hint.privacy { font-size: .8rem; text-align: center; margin-top: .9rem; }
+  .hint { color: #5a4420; font-size: var(--fs-base); margin: .2rem 0 .6rem; }
+  .hint.privacy { font-size: clamp(.72rem, 2vw, .8rem); text-align: center; margin-top: .9rem; }
   .hidden { display: none !important; }
 
   .success {
-    position: relative; text-align: center; padding: 2.5rem 1.5rem; background: var(--papyrus);
+    position: relative; text-align: center;
+    padding: clamp(1.8rem, 6vw, 2.5rem) clamp(1rem, 4vw, 1.5rem);
+    background: var(--papyrus);
     border: 4px solid #2a1f14;
+    border-radius: var(--r-card);
     box-shadow:
       inset 0 0 0 4px var(--gold),
       inset 0 0 0 8px var(--papyrus),
       inset 0 0 0 10px var(--lapis),
       0 12px 30px rgba(0,0,0,.45);
   }
-  .success .medallion { margin: 0 auto 1rem; width: 96px; height: 96px; font-size: 2.4rem; }
-  .success h2 { font-family: 'Cinzel Decorative', 'Cinzel', serif; color: var(--lapis-dark); font-size: 1.4rem; }
-  .success .blessing { font-family: 'Cinzel', serif; color: var(--lapis); font-style: italic; margin-top: 1rem; }
+  .success .medallion { margin: 0 auto 1rem; width: clamp(72px, 22vw, 96px); height: clamp(72px, 22vw, 96px); font-size: 2.4rem; }
+  .success h2 { font-family: var(--font-display); color: var(--lapis-dark); font-size: clamp(1.2rem, 4.5vw, 1.4rem); }
+  .success .blessing { font-family: var(--font-display); color: var(--lapis); font-style: italic; margin-top: 1rem; }
 
   footer {
-    text-align: center; color: #e9d7a8; opacity: .8; font-size: .85rem;
-    margin-top: 2rem; font-family: 'Cinzel', serif; letter-spacing: .08em;
+    text-align: center; color: #e9d7a8; opacity: .8; font-size: clamp(.8rem, 2.2vw, .88rem);
+    margin-top: 2rem; font-family: var(--font-display); letter-spacing: .06em;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -304,39 +350,34 @@
 
 <script>
 // ====== STONE INSCRIPTION BANDS ======
-// Each band has a row of hieroglyphs repeated twice, so the -50% animation loops seamlessly.
 (function () {
   const GLYPHS = [
-  '𓀀','𓀁','𓀂','𓁟','𓂀','𓂋','𓃭','𓄿','𓅃','𓅓','𓆣','𓇳','𓈖','𓉔','𓊖','𓊪',
-  '𓋹','𓌀','𓍯','𓎛','𓏏','𓐍','𓂧','𓃀','𓆑','𓇋','𓈎','𓉐','𓊃','𓋴','𓌳','𓍢',
-  '𓎡','𓏇','𓐟','𓂝','𓃒','𓆓','𓇯','𓈙','𓊽','𓋫','𓍑','𓏠','𓅱','𓆗','𓇌','𓉗'
-  ]; 
+    '𓀀','𓀁','𓀂','𓁟','𓂀','𓂋','𓃭','𓄿','𓅃','𓅓','𓆣','𓇳','𓈖','𓉔','𓊖','𓊪',
+    '𓋹','𓌀','𓍯','𓎛','𓏏','𓐍','𓂧','𓃀','𓆑','𓇋','𓈎','𓉐','𓊃','𓋴','𓌳','𓍢',
+    '𓎡','𓏇','𓐟','𓂝','𓃒','𓆓','𓇯','𓈙','𓊽','𓋫','𓍑','𓏠','𓅱','𓆗','𓇌','𓉗'
+  ];
   const container = document.getElementById('stones');
   const BANDS = 9;
-  const top = [];
 
   for (let i = 0; i < BANDS; i++) {
-  const dir = i % 2 === 0 ? 'ltr' : 'rtl';
-  const band = document.createElement('div');
-  band.className = `band ${dir}`;
-  band.style.top = `${(i / BANDS) * 100 + 2}%`;
+    const dir = i % 2 === 0 ? 'ltr' : 'rtl';
+    const band = document.createElement('div');
+    band.className = `band ${dir}`;
+    band.style.top = `${(i / BANDS) * 100 + 2}%`;
 
-  // Longer run of glyphs, offset per band so the rows differ
-  let run = '';
-  for (let k = 0; k < 24; k++) {
-    run += `<span>${GLYPHS[(i * 5 + k * 3) % GLYPHS.length]}</span>`;
+    let run = '';
+    for (let k = 0; k < 24; k++) {
+      run += `<span>${GLYPHS[(i * 5 + k * 3) % GLYPHS.length]}</span>`;
+    }
+    const row = document.createElement('div');
+    row.className = 'band-row';
+    row.innerHTML = run + run;
+    row.style.animationDuration = `${28 + (i % 4) * 6}s`;
+    row.style.animationDelay = `${-(i * 4)}s`;
+
+    band.appendChild(row);
+    container.appendChild(band);
   }
-  const row = document.createElement('div');
-  row.className = 'band-row';
-  row.innerHTML = run + run;
-
-  // Shorter durations mean faster movement (was 70 to 115 seconds)
-  row.style.animationDuration = `${28 + (i % 4) * 6}s`;
-  row.style.animationDelay = `${-(i * 4)}s`;
-
-  band.appendChild(row);
-  container.appendChild(band);
-}
 })();
 
 // ====== CONFIG ======
