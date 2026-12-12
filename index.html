@@ -30,79 +30,104 @@
     --r-card: clamp(6px, 1.6vw, 16px);
     --r-small: clamp(2px, .5vw, 6px);
     --fs-base: clamp(.92rem, 2.4vw, 1rem);
+    --logo-w: min(92vw, 56rem);
   }
   * { box-sizing: border-box; }
 
+  html, body { margin: 0; min-height: 100%; }
   body {
-    margin: 0;
     font-family: var(--font-body);
     color: var(--ink);
-    min-height: 100vh;
-    padding: clamp(1rem, 4vw, 2rem) clamp(.75rem, 3vw, 1rem) 3rem;
+    background: #0a0806;
     position: relative;
     overflow-x: hidden;
-    background:
-      radial-gradient(ellipse at top, rgba(242,207,122,.2), transparent 55%),
-      linear-gradient(180deg, #2a2016 0%, #4a3a26 45%, #6b5232 100%);
-    background-attachment: fixed;
   }
 
-  /* ---------- Carved stone inscription bands ---------- */
-  .stones { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  /* ---------- Page backdrop: god pictures, one per step ---------- */
+  .backdrop { position: fixed; inset: 0; z-index: 0; background-color: #0a0806; }
+  .backdrop img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 25%;
+    opacity: 0; transition: opacity .9s ease;
+  }
+  .backdrop img.on { opacity: 1; }
+  .backdrop::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(10,8,6,.6) 0%, rgba(10,8,6,.88) 70%, rgba(10,8,6,.95) 100%);
+  }
+  .backdrop-fallback {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: clamp(6rem, 25vw, 12rem); color: var(--gold-light); opacity: .12;
+    transition: opacity .9s ease;
+  }
+
+  /* ---------- Stone bands ---------- */
+  .stones { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
   .band {
-    position: absolute;
-    left: -30%;
-    width: 160%;
+    position: absolute; left: -30%; width: 160%;
     height: clamp(56px, 9vw, 78px);
-    display: flex;
-    align-items: center;
+    display: flex; align-items: center;
     background:
       linear-gradient(180deg, rgba(255,240,200,.12), rgba(0,0,0,.35)),
       linear-gradient(90deg, var(--stone-dark), var(--stone-mid), var(--stone-dark));
     border-top: 2px solid var(--stone-light);
     border-bottom: 3px solid #1a130a;
     box-shadow: inset 0 3px 6px rgba(0,0,0,.5), 0 4px 10px rgba(0,0,0,.4);
-    opacity: .55;
-    overflow: hidden;
+    opacity: .4; overflow: hidden;
   }
   .band-row {
-    display: flex;
-    gap: 2.2rem;
-    white-space: nowrap;
+    display: flex; gap: 2.2rem; white-space: nowrap;
     font-family: var(--font-glyph);
     font-size: clamp(1.6rem, 3.4vw, 2.4rem);
     color: #1a130a;
     text-shadow: 0 1px 0 rgba(255,235,190,.35), 0 -1px 0 rgba(0,0,0,.6);
-    padding-left: 1rem;
-    will-change: transform;
+    padding-left: 1rem; will-change: transform;
   }
   .band.ltr .band-row { animation: move-ltr linear infinite; }
   .band.rtl .band-row { animation: move-rtl linear infinite; }
   @keyframes move-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
   @keyframes move-rtl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-  .wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
-
-  /* ---------- Title ---------- */
-  .title { text-align: center; color: var(--gold-light); margin-bottom: clamp(1rem, 3vw, 1.5rem); }
-  .title .eye { width: clamp(48px, 10vw, 64px); height: clamp(48px, 10vw, 64px); display: block; margin: 0 auto .3rem; }
-  .title h1 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(1.7rem, 6vw, 2.3rem);
-    margin: .2rem 0;
-    letter-spacing: .03em;
-    text-shadow: 0 2px 0 #2a1a0a, 0 0 12px rgba(242,207,122,.35);
+  .wrap {
+    position: relative; z-index: 2;
+    max-width: 760px; margin: 0 auto;
+    padding: clamp(1rem, 4vw, 2rem) clamp(.75rem, 3vw, 1rem) 3rem;
   }
-  .title p { margin: .3rem 0 0; color: #f3e3bd; font-size: var(--fs-base); }
 
-  /* ---------- Main panel ---------- */
+  /* ---------- Logo header ---------- */
+  .title { text-align: center; margin-bottom: clamp(1rem, 3vw, 1.5rem); }
+  .logo {
+    display: block;
+    width: var(--logo-w);
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,.6));
+  }
+  .title p { margin: .6rem 0 0; color: #f3e3bd; font-size: var(--fs-base); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+
+  /* ---------- Step indicator ---------- */
+  .steps {
+    display: flex; justify-content: center; gap: clamp(.4rem, 2vw, .8rem);
+    margin-bottom: clamp(.8rem, 3vw, 1.2rem); flex-wrap: wrap;
+  }
+  .step-dot {
+    font-family: var(--font-display);
+    font-size: clamp(.8rem, 2.4vw, .95rem);
+    color: #cdb88a; padding: .35rem .8rem;
+    border: 2px solid #6b5232; border-radius: var(--r-pill);
+    background: rgba(10,8,6,.55);
+  }
+  .step-dot.active { color: var(--gold-light); border-color: var(--gold); background: rgba(29,58,122,.6); }
+  .step-dot.done { color: var(--gold-light); border-color: var(--turquoise); }
+
+  /* ---------- Form card ---------- */
   .panel {
     position: relative;
     background-color: var(--papyrus);
-    background-image:
-      radial-gradient(circle at 15% 10%, rgba(255,255,255,.35), transparent 40%),
-      radial-gradient(circle at 85% 90%, rgba(160,110,50,.2), transparent 45%);
     padding: clamp(1.6rem, 5vw, 2.2rem) clamp(1rem, 4vw, 1.6rem) clamp(1.1rem, 3.5vw, 1.6rem);
     border: 4px solid #2a1f14;
     border-radius: var(--r-card);
@@ -110,49 +135,52 @@
       inset 0 0 0 4px var(--edge),
       inset 0 0 0 8px var(--papyrus),
       inset 0 0 0 10px var(--lapis),
-      0 12px 30px rgba(0,0,0,.45);
+      0 12px 30px rgba(0,0,0,.6);
+    overflow: hidden;
   }
+  .panel-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .panel-bg img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    opacity: 0; transition: opacity .6s ease;
+  }
+  .panel-bg img.on { opacity: 1; }
+  .panel-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(239,220,168,.82), rgba(239,220,168,.9));
+  }
+  .panel-fallback {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: clamp(4rem, 14vw, 6rem); color: var(--lapis); opacity: .12;
+  }
+  .panel > *:not(.panel-bg) { position: relative; z-index: 1; }
+
   .panel::before, .panel::after {
     content: ''; position: absolute; left: 22px; right: 22px; height: 10px;
     background: repeating-linear-gradient(90deg,
       var(--gold) 0 6px, transparent 6px 10px,
       var(--turquoise) 10px 14px, transparent 14px 18px);
-    opacity: .85;
+    opacity: .85; z-index: 2;
   }
   .panel::before { top: 14px; }
   .panel::after  { bottom: 14px; }
 
-  .section { display: flex; align-items: center; gap: clamp(.5rem, 2vw, .9rem); margin: clamp(1.2rem, 4vw, 1.8rem) 0 .8rem; }
-  .section:first-child { margin-top: 0; }
-  .medallion {
-    flex: 0 0 clamp(48px, 12vw, 64px);
-    width: clamp(48px, 12vw, 64px);
-    height: clamp(48px, 12vw, 64px);
-    border-radius: 50%;
-    border: 3px solid var(--gold); outline: 2px solid #2a1f14; outline-offset: 2px;
-    background: radial-gradient(circle, #f8e2a0, var(--gold));
-    overflow: hidden; display: flex; align-items: center; justify-content: center;
-    font-size: 1.6rem; color: var(--lapis-dark); box-shadow: 0 3px 8px rgba(0,0,0,.35);
+  .step { display: none; }
+  .step.active { display: block; }
+  .step-title {
+    margin: 0 0 .4rem; font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(1.1rem, 3.6vw, 1.35rem); color: var(--lapis-dark); letter-spacing: .02em;
   }
-  .medallion img { width: 100%; height: 100%; object-fit: cover; }
-  .section h2 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(1rem, 3.4vw, 1.2rem);
-    color: var(--lapis-dark);
-    letter-spacing: .02em;
-  }
-  .section small { display: block; font-weight: 500; color: #6b4f23; font-size: clamp(.8rem, 2.2vw, .88rem); }
+  .step-sub { margin: 0 0 .8rem; font-size: var(--fs-base); color: #6b4f23; font-weight: 500; }
 
-  /* ---------- Cartouche ---------- */
   .cartouche {
     position: relative;
     border: 3px solid var(--lapis); outline: 2px solid var(--gold); outline-offset: 3px;
     border-radius: var(--r-pill);
     padding: clamp(1.1rem, 4vw, 1.4rem) clamp(1rem, 4vw, 1.6rem) .6rem;
     margin: 1rem 3px 1.2rem;
-    background: rgba(255,250,235,.6);
+    background: rgba(255,250,235,.7);
   }
   .cartouche-tag {
     position: absolute; top: -.7rem; left: 50%; transform: translateX(-50%);
@@ -165,32 +193,25 @@
     border: 2px solid var(--lapis); outline: 2px solid var(--gold); outline-offset: 3px;
     border-radius: var(--r-small);
     padding: 1rem clamp(.75rem, 3vw, 1rem) .5rem;
-    margin: 1.4rem 3px; background: rgba(255,250,235,.7);
+    margin: 1.4rem 3px; background: rgba(255,250,235,.8);
   }
   legend {
-    font-family: var(--font-display);
-    color: var(--lapis);
+    font-family: var(--font-display); color: var(--lapis);
     padding: 0 .6rem; letter-spacing: .03em;
     font-size: clamp(.95rem, 2.8vw, 1.05rem);
   }
   label { display: block; margin: .6rem 0; font-size: var(--fs-base); font-weight: 500; }
 
   input, select {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
+    width: 100%; min-width: 0; max-width: 100%;
     padding: clamp(.5rem, 1.6vw, .65rem) clamp(.5rem, 1.8vw, .7rem);
     margin-top: .3rem;
-    border: 2px solid #8b6a34;
-    border-radius: var(--r-small);
+    border: 2px solid #8b6a34; border-radius: var(--r-small);
     font-size: clamp(.95rem, 2.6vw, 1rem);
     font-family: var(--font-body);
-    background: #fffaee;
-    color: var(--ink);
-    -webkit-appearance: none;
-    appearance: none;
+    background: #fffaee; color: var(--ink);
+    -webkit-appearance: none; appearance: none;
   }
-  /* Custom arrow so selects look the same on every phone and browser */
   select {
     background-image: linear-gradient(45deg, transparent 50%, #6b4f23 50%),
                       linear-gradient(135deg, #6b4f23 50%, transparent 50%);
@@ -205,8 +226,11 @@
     outline: 3px solid var(--turquoise); outline-offset: 1px; border-color: var(--lapis);
   }
 
+  .nav { display: flex; gap: clamp(.5rem, 2vw, .8rem); margin-top: 1.4rem; }
+  .nav button { margin-top: 0; flex: 1; }
+  .btn-back { background: linear-gradient(180deg, #6b5232, #4a3a26) !important; }
   button {
-    width: 100%; margin-top: 1.8rem;
+    width: 100%; margin-top: 1.4rem;
     padding: clamp(.75rem, 2.5vw, .9rem) clamp(1rem, 4vw, 1.5rem);
     font-family: var(--font-display);
     font-size: clamp(1rem, 3.2vw, 1.1rem);
@@ -243,9 +267,8 @@
       inset 0 0 0 4px var(--gold),
       inset 0 0 0 8px var(--papyrus),
       inset 0 0 0 10px var(--lapis),
-      0 12px 30px rgba(0,0,0,.45);
+      0 12px 30px rgba(0,0,0,.6);
   }
-  .success .medallion { margin: 0 auto 1rem; width: clamp(72px, 22vw, 96px); height: clamp(72px, 22vw, 96px); font-size: 2.4rem; }
   .success h2 { font-family: var(--font-display); color: var(--lapis-dark); font-size: clamp(1.2rem, 4.5vw, 1.4rem); }
   .success .blessing { font-family: var(--font-display); color: var(--lapis); font-style: italic; margin-top: 1rem; }
 
@@ -256,90 +279,95 @@
 
   @media (prefers-reduced-motion: reduce) {
     .band-row { animation: none !important; }
+    .backdrop img, .panel-bg img { transition: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- Carved stone bands. Odd bands move left to right, even bands move right to left. -->
+<!-- Page background: god pictures, one per step -->
+<div class="backdrop" id="backdrop" aria-hidden="true">
+  <img src="images/Horus.jpg" alt="" data-step="0" onerror="this.style.display='none'">
+  <img src="images/ra.jpg" alt="" data-step="1" onerror="this.style.display='none'">
+  <img src="images/thoth.jpg" alt="" data-step="2" onerror="this.style.display='none'">
+  <div class="backdrop-fallback" id="backdropFallback">𓅃</div>
+</div>
 <div class="stones" id="stones" aria-hidden="true"></div>
 
 <div class="wrap">
 
   <header class="title">
-    <svg class="eye" viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M6 32 Q32 8 58 32 Q32 56 6 32Z" fill="none" stroke="#f2cf7a" stroke-width="3"/>
-      <circle cx="32" cy="32" r="9" fill="#c99a3c"/>
-      <circle cx="32" cy="32" r="4" fill="#0f2254"/>
-      <path d="M50 40 Q56 48 48 54" fill="none" stroke="#f2cf7a" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-    <h1>The Trial of the Gods</h1>
+    <img class="logo" src="images/genzipher-logo.png" alt="GENZIPHER 2.0" width="1533" height="274">
     <p>Register your team of 3 or 4. Your names shall be written in the Hall of Records.</p>
   </header>
 
+  <div class="steps" id="stepDots">
+    <span class="step-dot active" data-dot="0">I · Team</span>
+    <span class="step-dot" data-dot="1">II · Pharaoh</span>
+    <span class="step-dot" data-dot="2">III · Scribes</span>
+  </div>
+
   <div class="panel" id="formPanel">
+    <!-- Form card background: letter images, one per step -->
+    <div class="panel-bg" id="panelBg" aria-hidden="true">
+      <img src="images/letter1.jpg" alt="" data-step="0" onerror="this.style.display='none'">
+      <img src="images/letter2.jpg" alt="" data-step="1" onerror="this.style.display='none'">
+      <img src="images/letter3.jpg" alt="" data-step="2" onerror="this.style.display='none'">
+      <div class="panel-fallback" id="panelFallback">𓇳</div>
+    </div>
+
     <form id="regForm" novalidate>
 
-      <div class="section">
-        <div class="medallion">
-          <img src="images/Horus.jpg" alt="Horus" onerror="this.remove(); this.parentNode.textContent='𓅃';">
+      <section class="step active" data-step="0">
+        <h3 class="step-title">Team Details</h3>
+        <p class="step-sub">Under the eye of Horus</p>
+        <div class="cartouche">
+          <span class="cartouche-tag">TEAM NAME</span>
+          <label>Team name
+            <input type="text" id="team_name" maxlength="100" required>
+          </label>
+          <label>Team size
+            <select id="team_size" required>
+              <option value="">Select</option>
+              <option value="3">3 members</option>
+              <option value="4">4 members</option>
+            </select>
+          </label>
         </div>
-        <div>
-          <h2>Team Details</h2>
-          <small>Under the eye of Horus</small>
-        </div>
-      </div>
+        <div class="nav"><button type="button" class="next-btn" data-next="1" disabled>Next · Pharaoh</button></div>
+      </section>
 
-      <div class="cartouche">
-        <span class="cartouche-tag">TEAM NAME</span>
-        <label>Team name
-          <input type="text" id="team_name" maxlength="100" required>
-        </label>
-        <label>Team size
-          <select id="team_size" required>
-            <option value="">Select</option>
-            <option value="3">3 members</option>
-            <option value="4">4 members</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="section">
-        <div class="medallion">
-          <img src="images/ra.jpg" alt="Ra" onerror="this.remove(); this.parentNode.textContent='☉';">
+      <section class="step" data-step="1">
+        <h3 class="step-title">Pharaoh</h3>
+        <p class="step-sub">Team leader, under the light of Ra</p>
+        <div id="leaderBlock"></div>
+        <div class="nav">
+          <button type="button" class="btn-back" data-back="0">Back</button>
+          <button type="button" class="next-btn" data-next="2" disabled>Next · Scribes</button>
         </div>
-        <div>
-          <h2>Pharaoh</h2>
-          <small>Team leader, under the light of Ra</small>
-        </div>
-      </div>
-      <div id="leaderBlock"></div>
+      </section>
 
-      <div class="section">
-        <div class="medallion">
-          <img src="images/thoth.jpg" alt="Thoth" onerror="this.remove(); this.parentNode.textContent='𓁟';">
-        </div>
-        <div>
-          <h2>Scribes</h2>
-          <small>Team members, recorded by Thoth</small>
-        </div>
-      </div>
-      <p id="membersHint" class="hint">Choose a team size to summon the remaining scribes.</p>
-      <div id="membersBlock"></div>
+      <section class="step" data-step="2">
+        <h3 class="step-title">Scribes</h3>
+        <p class="step-sub">Team members, recorded by Thoth</p>
+        <p id="membersHint" class="hint">Choose a team size on step I to summon the remaining scribes.</p>
+        <div id="membersBlock"></div>
 
-      <!-- Honeypot: hidden from people, bots tend to fill it -->
-      <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <!-- Honeypot: hidden from people, bots tend to fill it -->
+        <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
-      <div class="error" id="errorBox"></div>
-      <button type="submit" id="submitBtn" disabled>Offer Your Names to Ra</button>
-      <p class="hint privacy">We collect names, emails, phone numbers, institutions, student IDs and year of study only to run GenZipher 2.0 and contact your team. Only the organisers can see them.</p>
+        <div class="error" id="errorBox"></div>
+        <div class="nav">
+          <button type="button" class="btn-back" data-back="1">Back</button>
+          <button type="submit" id="submitBtn" disabled>Offer Your Names to Ra</button>
+        </div>
+        <p class="hint privacy">We collect names, emails, phone numbers, institutions, student IDs and year of study only to run GenZipher 2.0 and contact your team. Only the organisers can see them.</p>
+      </section>
+
     </form>
   </div>
 
   <div id="successBox" class="success hidden">
-    <div class="medallion">
-      <img src="images/isis.jpg" alt="Isis" onerror="this.remove(); this.parentNode.textContent='𓋹';">
-    </div>
     <h2>Your names are written in the Hall of Records</h2>
     <p>The gods have heard your team. Go forth and prove your wisdom.</p>
     <p class="blessing">"May Ra light your path and Ma'at guide your hand."</p>
@@ -379,6 +407,36 @@
     container.appendChild(band);
   }
 })();
+
+// ====== STEP NAVIGATION: page backdrop + form card background ======
+const backdropImgs = [...document.querySelectorAll('#backdrop img')];
+const backdropFallback = document.getElementById('backdropFallback');
+const panelImgs = [...document.querySelectorAll('#panelBg img')];
+const panelFallback = document.getElementById('panelFallback');
+const stepSections = [...document.querySelectorAll('.step')];
+const stepDots = [...document.querySelectorAll('.step-dot')];
+const FALLBACK_GLYPHS = ['𓅃', '☉', '𓁟'];
+
+function showStep(n) {
+  stepSections.forEach((s, i) => s.classList.toggle('active', i === n));
+  stepDots.forEach((d, i) => {
+    d.classList.toggle('active', i === n);
+    d.classList.toggle('done', i < n);
+  });
+  backdropImgs.forEach((img, i) => img.classList.toggle('on', i === n));
+  panelImgs.forEach((img, i) => img.classList.toggle('on', i === n));
+  backdropFallback.textContent = FALLBACK_GLYPHS[n];
+  backdropFallback.style.opacity = backdropImgs[n].naturalWidth ? 0 : .12;
+  panelFallback.style.opacity = panelImgs[n].naturalWidth ? 0 : .12;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('[data-next]').forEach(b =>
+  b.addEventListener('click', () => showStep(parseInt(b.dataset.next, 10))));
+document.querySelectorAll('[data-back]').forEach(b =>
+  b.addEventListener('click', () => showStep(parseInt(b.dataset.back, 10))));
+
+showStep(0);
 
 // ====== CONFIG ======
 const LOADED_AT = Date.now();
@@ -466,17 +524,39 @@ function personFieldset(id, title) {
 
 document.getElementById('leaderBlock').innerHTML = personFieldset('leader', 'Pharaoh');
 
+function refreshStepOne() {
+  document.querySelector('[data-next="1"]').disabled = !(teamName.value.trim() && teamSize.value);
+}
+teamName.addEventListener('input', refreshStepOne);
+teamSize.addEventListener('change', refreshStepOne);
+
+function allFilled(container) {
+  return [...container.querySelectorAll('input[required], select[required]')]
+    .every(el => el.offsetParent === null || el.value.trim() !== '');
+}
+function refreshStepTwo() {
+  const leader = document.querySelector('[data-person="leader"]');
+  document.querySelector('[data-next="2"]').disabled = !allFilled(leader);
+}
+function refreshSubmit() {
+  submitBtn.disabled = !(allFilled(membersBlock) && teamName.value.trim() && teamSize.value);
+}
+form.addEventListener('input', () => { refreshStepTwo(); refreshSubmit(); });
+form.addEventListener('change', () => { refreshStepTwo(); refreshSubmit(); });
+
 teamSize.addEventListener('change', () => {
   const size = parseInt(teamSize.value, 10);
   membersBlock.innerHTML = '';
   if (!size) {
-    membersHint.textContent = 'Choose a team size to summon the remaining scribes.';
+    membersHint.textContent = 'Choose a team size on step I to summon the remaining scribes.';
+    refreshSubmit();
     return;
   }
   membersHint.textContent = `Summon ${size - 1} more scribe(s) to complete your team.`;
   for (let i = 1; i < size; i++) {
     membersBlock.insertAdjacentHTML('beforeend', personFieldset(`member-${i}`, `Scribe ${i}`));
   }
+  refreshSubmit();
 });
 
 form.addEventListener('change', e => {
@@ -489,12 +569,6 @@ form.addEventListener('change', e => {
   otherInput.required = show;
   if (!show) otherInput.value = '';
 });
-
-function refreshButton() {
-  submitBtn.disabled = !teamName.value.trim() || !teamSize.value;
-}
-form.addEventListener('input', refreshButton);
-teamSize.addEventListener('change', refreshButton);
 
 function readPerson(fieldset) {
   const get = name => fieldset.querySelector(`[name="${name}"]`).value.trim();
@@ -558,6 +632,7 @@ form.addEventListener('submit', async e => {
 
     if (result.ok) {
       formPanel.classList.add('hidden');
+      document.getElementById('stepDots').classList.add('hidden');
       successBox.classList.remove('hidden');
     } else {
       errorBox.textContent = result.error;
