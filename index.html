@@ -230,6 +230,16 @@
     outline: 3px solid var(--turquoise); outline-offset: 1px; border-color: var(--brown-dark);
   }
 
+  /* Inline error under a field */
+  .field-error {
+    display: block; margin-top: .3rem;
+    color: var(--danger); font-size: .85rem; font-weight: 700;
+    background: rgba(248,220,208,.9);
+    border-left: 3px solid var(--danger);
+    padding: .25rem .5rem;
+  }
+  .field-invalid { border-color: var(--danger) !important; background: #fbe9e4 !important; }
+
   .nav { display: flex; gap: clamp(.5rem, 2vw, .8rem); margin-top: 1.4rem; }
   .nav button { margin-top: 0; flex: 1; }
   button {
@@ -337,10 +347,10 @@
         <div class="cartouche">
           <span class="cartouche-tag">TEAM NAME</span>
           <label>Team name
-            <input type="text" id="team_name" maxlength="100" required>
+            <input type="text" id="team_name" name="team_name" maxlength="100">
           </label>
           <label>Team size
-            <select id="team_size" required>
+            <select id="team_size" name="team_size">
               <option value="">Select</option>
               <option value="3">3 members</option>
               <option value="4">4 members</option>
@@ -510,16 +520,16 @@ function personFieldset(id, title) {
   <fieldset data-person="${id}">
     <legend>${title}</legend>
     <label>Full name
-      <input type="text" name="full_name" pattern="[A-Za-z .]+" title="Letters, spaces and dots only" maxlength="100" required>
+      <input type="text" name="full_name" maxlength="100">
     </label>
     <label>Email address
-      <input type="email" name="email" placeholder="name@gmail.com" maxlength="150" required>
+      <input type="email" name="email" placeholder="name@gmail.com" maxlength="150">
     </label>
     <label>Phone number
-      <input type="tel" name="phone" placeholder="0771234567" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+      <input type="tel" name="phone" placeholder="0771234567" inputmode="numeric" maxlength="10">
     </label>
     <label>University / institution
-      <select name="university" required>
+      <select name="university">
         <option value="">Select</option>
         ${uniOptions}
       </select>
@@ -528,16 +538,16 @@ function personFieldset(id, title) {
       <input type="text" name="university_other" maxlength="150">
     </label>
     <label>Student ID number
-      <input type="text" name="student_id" maxlength="50" required>
+      <input type="text" name="student_id" maxlength="50">
     </label>
     <label>Year of study
-      <select name="year" required>
+      <select name="year">
         <option value="">Select</option>
         ${yearOptions}
       </select>
     </label>
     <label>CV (PDF only, max ${MAX_CV_MB} MB)
-      <input type="file" name="cv" accept="application/pdf,.pdf" required>
+      <input type="file" name="cv" accept="application/pdf,.pdf">
       <span class="cv-file-name">No file chosen</span>
     </label>
   </fieldset>`;
@@ -547,47 +557,103 @@ document.getElementById('leaderBlock').innerHTML = personFieldset('leader', 'Pha
 
 const GMAIL_OK = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
 const NAME_OK = /^[A-Za-z .]+$/;
+const PHONE_OK = /^[0-9]{10}$/;
 
-function emailHint(input) {
-  let hint = input.parentElement.querySelector('.email-hint');
-  if (!hint) {
-    hint = document.createElement('small');
-    hint.className = 'email-hint';
-    hint.style.cssText = 'display:none;color:#8b1e1e;font-weight:700;margin-top:.3rem;';
-    hint.textContent = 'Please enter an email in this form: something@gmail.com';
-    input.parentElement.appendChild(hint);
+// Show a message directly under a field, or clear it
+function setFieldError(el, msg) {
+  const label = el.closest('label');
+  const old = label.querySelector('.field-error');
+  if (old) old.remove();
+  el.classList.toggle('field-invalid', !!msg);
+  if (msg) {
+    const note = document.createElement('small');
+    note.className = 'field-error';
+    note.textContent = msg;
+    label.appendChild(note);
   }
-  const value = input.value.trim();
-  const bad = value !== '' && !GMAIL_OK.test(value);
-  hint.style.display = bad ? 'block' : 'none';
-  input.setCustomValidity(bad ? 'Use an address ending in @gmail.com' : '');
-  input.style.borderColor = bad ? '#8b1e1e' : '';
 }
 
+// Check one person's fields, placing each message under its own box
+function checkPerson(fieldset) {
+  const first = [];
+  const check = (name, ok, msg) => {
+    const el = fieldset.querySelector(`[name="${name}"]`);
+    if (!el) return;
+    const bad = !ok;
+    setFieldError(el, bad ? msg : '');
+    if (bad) first.push(el);
+  };
+  const v = name => {
+    const el = fieldset.querySelector(`[name="${name}"]`);
+    return el ? el.value.trim() : '';
+  };
+  const cvEl = fieldset.querySelector('[name="cv"]');
+
+  check('full_name', v('full_name') !== '' && NAME_OK.test(v('full_name')), 'Enter a name (letters, spaces and dots only).');
+  check('email', GMAIL_OK.test(v('email')), 'Enter an address ending in @gmail.com.');
+  check('phone', PHONE_OK.test(v('phone')), 'Phone number must be exactly 10 digits.');
+  check('university', v('university') !== '', 'Select a university or institution.');
+  if (v('university') === 'Other') {
+    check('university_other', v('university_other') !== '', 'Enter your institution name.');
+  }
+  check('student_id', v('student_id') !== '', 'Enter the student ID number.');
+  check('year', v('year') !== '', 'Select a year of study.');
+
+  const cvOk = cvEl && cvEl.files.length > 0;
+  const cvWrap = cvEl.parentElement;
+  const cvNote = cvWrap.querySelector('.field-error');
+  if (cvNote) cvNote.remove();
+  if (!cvOk) {
+    const note = document.createElement('small');
+    note.className = 'field-error';
+    note.textContent = 'Upload a PDF CV.';
+    cvWrap.appendChild(note);
+    first.push(cvEl);
+  }
+  return first;
+}
+
+// Clear a message as soon as the user fixes its field
 document.addEventListener('input', e => {
-  if (e.target.name === 'email') emailHint(e.target);
-}, true);
-document.addEventListener('focusout', e => {
+  const el = e.target;
+  if (el.closest && el.closest('label') && el.closest('label').querySelector('.field-error')) {
+    if (el.value.trim() !== '') setFieldError(el, '');
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.matches && e.target.matches('select') && e.target.value !== '') setFieldError(e.target, '');
+});
+
+function emailHint(input) {
+  // Live hint while typing (kept for instant feedback)
+  const value = input.value.trim();
+  if (value === '' || GMAIL_OK.test(value)) {
+    const old = input.closest('label').querySelector('.field-error');
+    if (old && old.textContent.indexOf('@gmail.com') !== -1) old.remove();
+    input.classList.remove('field-invalid');
+  }
+}
+document.addEventListener('input', e => {
   if (e.target.name === 'email') emailHint(e.target);
 }, true);
 
 document.addEventListener('change', e => {
   if (e.target.name !== 'cv') return;
   const file = e.target.files[0];
-  const label = e.target.parentElement.querySelector('.cv-file-name');
+  const wrap = e.target.parentElement;
+  const label = wrap.querySelector('.cv-file-name');
+  const oldErr = wrap.querySelector('.field-error');
+  if (oldErr) oldErr.remove();
   if (!file) { label.textContent = 'No file chosen'; return; }
   const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
   const tooBig = file.size > MAX_CV_MB * 1024 * 1024;
-  if (!isPdf) {
+  if (!isPdf || tooBig) {
     e.target.value = '';
-    label.textContent = 'Only PDF files are allowed.';
-    label.style.color = '#8b1e1e';
-    return;
-  }
-  if (tooBig) {
-    e.target.value = '';
-    label.textContent = `This file is larger than ${MAX_CV_MB} MB.`;
-    label.style.color = '#8b1e1e';
+    const note = document.createElement('small');
+    note.className = 'field-error';
+    note.textContent = !isPdf ? 'Only PDF files are allowed.' : `This file is larger than ${MAX_CV_MB} MB.`;
+    wrap.appendChild(note);
+    label.textContent = 'No file chosen';
     return;
   }
   label.textContent = file.name;
@@ -679,33 +745,16 @@ function quickPerson(fieldset) {
   };
 }
 
-function validate(payload) {
-  const errors = [];
-  if (!payload.team_name) errors.push('The team must have a name.');
-  if (![3, 4].includes(payload.team_size)) errors.push('Choose a team size.');
-  const people = [['Pharaoh', payload.leader], ...payload.members.map((m, i) => [`Scribe ${i + 1}`, m])];
-  for (const [label, p] of people) {
-    if (!p.full_name) errors.push(`${label}: full name is required.`);
-    else if (!NAME_OK.test(p.full_name)) errors.push(`${label}: name can only contain letters, spaces and dots.`);
-    if (!GMAIL_OK.test(p.email)) errors.push(`${label}: email must end with @gmail.com.`);
-    if (!/^[0-9]{10}$/.test(p.phone)) errors.push(`${label}: phone number must be exactly 10 digits.`);
-    if (!p.university) errors.push(`${label}: select a university.`);
-    if (!p.student_id) errors.push(`${label}: student ID is required.`);
-    if (!p.year) errors.push(`${label}: select a year of study.`);
-    if (!p.cv) errors.push(`${label}: upload a PDF CV.`);
-  }
-  return errors;
-}
-
-function showStepIfExists(n) {
-  const stepEl = document.querySelector(`.step[data-step="${n}"]`);
-  if (stepEl) {
-    stepSections.forEach(s => s.classList.toggle('active', s === stepEl));
-    stepDots.forEach((d, i) => {
-      d.classList.toggle('active', i === n);
-      d.classList.toggle('done', i < n);
-    });
-  }
+// Team-level checks: name and size
+function checkTeam() {
+  const first = [];
+  const nameOk = teamName.value.trim() !== '';
+  setFieldError(teamName, nameOk ? '' : 'Enter a team name.');
+  if (!nameOk) first.push(teamName);
+  const sizeOk = teamSize.value !== '';
+  setFieldError(teamSize, sizeOk ? '' : 'Choose a team size.');
+  if (!sizeOk) first.push(teamSize);
+  return first;
 }
 
 function showError(msg) {
@@ -732,6 +781,17 @@ async function buildPayload(withCode) {
   return payload;
 }
 
+// Make sure each team member's errors are shown under their boxes
+function checkAll() {
+  const first = [];
+  first.push(...checkTeam());
+  first.push(...checkPerson(document.querySelector('[data-person="leader"]')));
+  for (const fs of membersBlock.querySelectorAll('fieldset')) {
+    first.push(...checkPerson(fs));
+  }
+  return first;
+}
+
 form.addEventListener('submit', async e => {
   e.preventDefault();
   errorBox.style.display = 'none';
@@ -741,19 +801,30 @@ form.addEventListener('submit', async e => {
     return send(true);
   }
 
-  const quick = {
-    team_name: teamName.value.trim(),
-    team_size: parseInt(teamSize.value, 10),
-    leader: quickPerson(document.querySelector('[data-person="leader"]')),
-    members: [...membersBlock.querySelectorAll('fieldset')].map(quickPerson)
-  };
-  const errors = validate(quick);
-  if (errors.length) {
-    if (errors.some(m => m.startsWith('Scribe'))) showStepIfExists(2);
-    return showError(errors.join('<br>'));
+  const problems = checkAll();
+  if (problems.length) {
+    // Move to the step containing the first problem, then scroll to that box
+    const step = problems[0].closest('.step');
+    if (step) {
+      const n = Number(step.dataset.step);
+      showStepIfExists(n);
+    }
+    problems[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
   }
   send(false);
 });
+
+function showStepIfExists(n) {
+  const stepEl = document.querySelector(`.step[data-step="${n}"]`);
+  if (stepEl) {
+    stepSections.forEach(s => s.classList.toggle('active', s === stepEl));
+    stepDots.forEach((d, i) => {
+      d.classList.toggle('active', i === n);
+      d.classList.toggle('done', i < n);
+    });
+  }
+}
 
 async function send(withCode) {
   submitBtn.disabled = true;
