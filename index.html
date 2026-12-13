@@ -230,7 +230,6 @@
     outline: 3px solid var(--turquoise); outline-offset: 1px; border-color: var(--brown-dark);
   }
 
-  /* Inline error under a field */
   .field-error {
     display: block; margin-top: .3rem;
     color: var(--danger); font-size: .85rem; font-weight: 700;
@@ -357,7 +356,7 @@
             </select>
           </label>
         </div>
-        <div class="nav"><button type="button" class="next-btn" data-next="1" disabled>Next · Pharaoh</button></div>
+        <div class="nav"><button type="button" class="next-btn" data-next="1">Next · Pharaoh</button></div>
       </section>
 
       <section class="step" data-step="1">
@@ -366,7 +365,7 @@
         <div id="leaderBlock"></div>
         <div class="nav">
           <button type="button" class="btn-back" data-back="0">Back</button>
-          <button type="button" class="next-btn" data-next="2" disabled>Next · Scribes</button>
+          <button type="button" class="next-btn" data-next="2">Next · Scribes</button>
         </div>
       </section>
 
@@ -386,7 +385,7 @@
         <div class="error" id="errorBox"></div>
         <div class="nav">
           <button type="button" class="btn-back" data-back="1">Back</button>
-          <button type="submit" id="submitBtn" disabled>Offer Your Names to Ra</button>
+          <button type="submit" id="submitBtn">Offer Your Names to Ra</button>
         </div>
         <p class="hint privacy">We collect names, emails, phone numbers, institutions, student IDs, year of study and CVs only to run GenZipher 2.0 and contact your team. Only the organisers can see them.</p>
       </section>
@@ -450,8 +449,15 @@ function showStep(n) {
   panelFallback.style.opacity = panelImgs[n].naturalWidth ? 0 : .12;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+// Moving forward checks the current step first; going back never checks
 document.querySelectorAll('[data-next]').forEach(b =>
-  b.addEventListener('click', () => showStep(parseInt(b.dataset.next, 10))));
+  b.addEventListener('click', () => {
+    const target = parseInt(b.dataset.next, 10);
+    const current = stepSections.findIndex(s => s.classList.contains('active'));
+    if (!checkStep(current)) return;
+    showStep(target);
+  }));
 document.querySelectorAll('[data-back]').forEach(b =>
   b.addEventListener('click', () => showStep(parseInt(b.dataset.back, 10))));
 showStep(0);
@@ -559,7 +565,6 @@ const GMAIL_OK = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
 const NAME_OK = /^[A-Za-z .]+$/;
 const PHONE_OK = /^[0-9]{10}$/;
 
-// Show a message directly under a field, or clear it
 function setFieldError(el, msg) {
   const label = el.closest('label');
   const old = label.querySelector('.field-error');
@@ -573,21 +578,19 @@ function setFieldError(el, msg) {
   }
 }
 
-// Check one person's fields, placing each message under its own box
+// Checks one person's fields and returns the first invalid element
 function checkPerson(fieldset) {
   const first = [];
-  const check = (name, ok, msg) => {
-    const el = fieldset.querySelector(`[name="${name}"]`);
-    if (!el) return;
-    const bad = !ok;
-    setFieldError(el, bad ? msg : '');
-    if (bad) first.push(el);
-  };
   const v = name => {
     const el = fieldset.querySelector(`[name="${name}"]`);
     return el ? el.value.trim() : '';
   };
-  const cvEl = fieldset.querySelector('[name="cv"]');
+  const check = (name, ok, msg) => {
+    const el = fieldset.querySelector(`[name="${name}"]`);
+    if (!el) return;
+    setFieldError(el, ok ? '' : msg);
+    if (!ok) first.push(el);
+  };
 
   check('full_name', v('full_name') !== '' && NAME_OK.test(v('full_name')), 'Enter a name (letters, spaces and dots only).');
   check('email', GMAIL_OK.test(v('email')), 'Enter an address ending in @gmail.com.');
@@ -599,33 +602,32 @@ function checkPerson(fieldset) {
   check('student_id', v('student_id') !== '', 'Enter the student ID number.');
   check('year', v('year') !== '', 'Select a year of study.');
 
-  const cvOk = cvEl && cvEl.files.length > 0;
-  const cvWrap = cvEl.parentElement;
-  const cvNote = cvWrap.querySelector('.field-error');
-  if (cvNote) cvNote.remove();
-  if (!cvOk) {
+  const cvEl = fieldset.querySelector('[name="cv"]');
+  const wrap = cvEl.parentElement;
+  const oldNote = wrap.querySelector('.field-error');
+  if (oldNote) oldNote.remove();
+  if (!cvEl.files.length) {
     const note = document.createElement('small');
     note.className = 'field-error';
     note.textContent = 'Upload a PDF CV.';
-    cvWrap.appendChild(note);
+    wrap.appendChild(note);
     first.push(cvEl);
   }
   return first;
 }
 
-// Clear a message as soon as the user fixes its field
+// Clear messages as the user fixes their fields
 document.addEventListener('input', e => {
-  const el = e.target;
-  if (el.closest && el.closest('label') && el.closest('label').querySelector('.field-error')) {
-    if (el.value.trim() !== '') setFieldError(el, '');
-  }
+  const label = e.target.closest && e.target.closest('label');
+  if (!label || !label.querySelector('.field-error')) return;
+  if (e.target.name === 'cv') return;
+  if (e.target.value.trim() !== '') setFieldError(e.target, '');
 });
 document.addEventListener('change', e => {
-  if (e.target.matches && e.target.matches('select') && e.target.value !== '') setFieldError(e.target, '');
+  if (e.target.tagName === 'SELECT' && e.target.value !== '') setFieldError(e.target, '');
 });
 
 function emailHint(input) {
-  // Live hint while typing (kept for instant feedback)
   const value = input.value.trim();
   if (value === '' || GMAIL_OK.test(value)) {
     const old = input.closest('label').querySelector('.field-error');
@@ -660,6 +662,33 @@ document.addEventListener('change', e => {
   label.style.color = '#2b1a0c';
 });
 
+// Team name and size checks
+function checkTeam() {
+  const first = [];
+  const nameOk = teamName.value.trim() !== '';
+  setFieldError(teamName, nameOk ? '' : 'Enter a team name.');
+  if (!nameOk) first.push(teamName);
+  const sizeOk = teamSize.value !== '';
+  setFieldError(teamSize, sizeOk ? '' : 'Choose a team size.');
+  if (!sizeOk) first.push(teamSize);
+  return first;
+}
+
+// Checks the step being left. Step 0: team. Step 1: leader. Step 2: all scribes.
+function checkStep(n) {
+  let first = [];
+  if (n === 0) first = checkTeam();
+  if (n === 1) first = checkPerson(document.querySelector('[data-person="leader"]'));
+  if (n === 2) {
+    for (const fs of membersBlock.querySelectorAll('fieldset')) first.push(...checkPerson(fs));
+  }
+  if (first.length) {
+    first[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return false;
+  }
+  return true;
+}
+
 function refreshStepOne() {
   document.querySelector('[data-next="1"]').disabled = !(teamName.value.trim() && teamSize.value);
 }
@@ -667,18 +696,14 @@ teamName.addEventListener('input', refreshStepOne);
 teamSize.addEventListener('change', refreshStepOne);
 
 function allFilled(container) {
-  return [...container.querySelectorAll('input[required], select[required]')]
-    .every(el => el.offsetParent === null || (el.type === 'file' ? el.files.length > 0 : el.value.trim() !== ''));
-}
-function refreshStepTwo() {
-  const leader = document.querySelector('[data-person="leader"]');
-  document.querySelector('[data-next="2"]').disabled = !allFilled(leader);
+  return [...container.querySelectorAll('input[name], select[name]')]
+    .every(el => el.offsetParent === null || el.closest('.other-uni.hidden') || (el.type === 'file' ? el.files.length > 0 : el.value.trim() !== ''));
 }
 function refreshSubmit() {
   submitBtn.disabled = !(allFilled(membersBlock) && teamName.value.trim() && teamSize.value);
 }
-form.addEventListener('input', () => { refreshStepTwo(); refreshSubmit(); });
-form.addEventListener('change', () => { refreshStepTwo(); refreshSubmit(); });
+form.addEventListener('input', () => { refreshSubmit(); });
+form.addEventListener('change', () => { refreshSubmit(); });
 
 teamSize.addEventListener('change', () => {
   const size = parseInt(teamSize.value, 10);
@@ -702,7 +727,6 @@ form.addEventListener('change', e => {
   const otherInput = otherLabel.querySelector('input');
   const show = e.target.value === 'Other';
   otherLabel.classList.toggle('hidden', !show);
-  otherInput.required = show;
   if (!show) otherInput.value = '';
 });
 
@@ -745,16 +769,21 @@ function quickPerson(fieldset) {
   };
 }
 
-// Team-level checks: name and size
-function checkTeam() {
-  const first = [];
-  const nameOk = teamName.value.trim() !== '';
-  setFieldError(teamName, nameOk ? '' : 'Enter a team name.');
-  if (!nameOk) first.push(teamName);
-  const sizeOk = teamSize.value !== '';
-  setFieldError(teamSize, sizeOk ? '' : 'Choose a team size.');
-  if (!sizeOk) first.push(teamSize);
-  return first;
+function validate(payload) {
+  const errors = [];
+  if (!payload.team_name) errors.push('The team must have a name.');
+  if (![3, 4].includes(payload.team_size)) errors.push('Choose a team size.');
+  const people = [['Pharaoh', payload.leader], ...payload.members.map((m, i) => [`Scribe ${i + 1}`, m])];
+  for (const [label, p] of people) {
+    if (!p.full_name || !NAME_OK.test(p.full_name)) errors.push(`${label}: enter a valid name.`);
+    if (!GMAIL_OK.test(p.email)) errors.push(`${label}: email must end with @gmail.com.`);
+    if (!PHONE_OK.test(p.phone)) errors.push(`${label}: phone number must be exactly 10 digits.`);
+    if (!p.university) errors.push(`${label}: select a university.`);
+    if (!p.student_id) errors.push(`${label}: student ID is required.`);
+    if (!p.year) errors.push(`${label}: select a year of study.`);
+    if (!p.cv) errors.push(`${label}: upload a PDF CV.`);
+  }
+  return errors;
 }
 
 function showError(msg) {
@@ -781,17 +810,7 @@ async function buildPayload(withCode) {
   return payload;
 }
 
-// Make sure each team member's errors are shown under their boxes
-function checkAll() {
-  const first = [];
-  first.push(...checkTeam());
-  first.push(...checkPerson(document.querySelector('[data-person="leader"]')));
-  for (const fs of membersBlock.querySelectorAll('fieldset')) {
-    first.push(...checkPerson(fs));
-  }
-  return first;
-}
-
+// Final check before sending: every step must pass
 form.addEventListener('submit', async e => {
   e.preventDefault();
   errorBox.style.display = 'none';
@@ -801,14 +820,12 @@ form.addEventListener('submit', async e => {
     return send(true);
   }
 
-  const problems = checkAll();
+  if (!checkTeam().length === 0) return;
+  const problems = [...checkTeam(), ...checkPerson(document.querySelector('[data-person="leader"]'))];
+  for (const fs of membersBlock.querySelectorAll('fieldset')) problems.push(...checkPerson(fs));
   if (problems.length) {
-    // Move to the step containing the first problem, then scroll to that box
     const step = problems[0].closest('.step');
-    if (step) {
-      const n = Number(step.dataset.step);
-      showStepIfExists(n);
-    }
+    if (step) showStepIfExists(Number(step.dataset.step));
     problems[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
